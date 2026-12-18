@@ -5,26 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Creator Studio Hub</title>
-  <link rel="manifest" href="data:application/manifest+json,{
-    %22name%22:%22Creator%20Studio%20Hub%22,
-    %22short_name%22:%22CreatorHub%22,
-    %22start_url%22:%22.%22,
-    %22display%22:%22standalone%22,
-    %22background_color%22:%22%230f172a%22,
-    %22theme_color%22:%22%230f172a%22
-  }" />
   <style>
     :root { --bg: #0f172a; --card: #1e293b; --accent: #facc15; --text: #f8fafc; --muted: #94a3b8; --border: #334155; }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 85px; }
     header { background: #020617; padding: 14px 16px; position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
     header h1 { font-size: 18px; margin: 0; color: var(--accent); }
     select, input, textarea, button { width: 100%; padding: 12px; margin-top: 6px; margin-bottom: 14px; border-radius: 10px; border: 1px solid var(--border); background: #0f172a; color: var(--text); font-size: 15px; }
     textarea { min-height: 110px; resize: vertical; }
-    button { background: var(--accent); color: #020617; font-weight: 700; border: none; cursor: pointer; transition: 0.15s; }
-    button:active { transform: scale(0.98); }
+    button { background: var(--accent); color: #020617; font-weight: 700; border: none; cursor: pointer; }
     button.secondary { background: #334155; color: var(--text); }
     .container { padding: 16px; max-width: 600px; margin: auto; }
     .card { background: var(--card); padding: 16px; border-radius: 14px; margin-bottom: 16px; border: 1px solid var(--border); }
@@ -36,7 +26,6 @@
     nav button.active { color: var(--accent); }
     .output-box { background: #020617; padding: 12px; border-radius: 10px; border: 1px solid var(--border); white-space: pre-wrap; font-size: 13px; max-height: 260px; overflow-y: auto; margin-bottom: 10px; }
     canvas { width: 100%; max-width: 300px; border-radius: 12px; display: block; margin: 12px auto; border: 1px solid var(--border); }
-    .badge { background: #334155; padding: 4px 10px; border-radius: 20px; font-size: 12px; }
   </style>
 </head>
 <body>
@@ -48,29 +37,27 @@
 
 <div class="container">
 
-  <!-- TAB 1: BLOGGING -->
   <div id="tab-blog" class="tab-content active">
     <div class="card">
       <h3 style="margin-top:0;">✍️ AI Blogger Post Writer</h3>
-      <label>Blog Topic / Medical or Niche Notes</label>
-      <textarea id="blogTopic" placeholder="Enter your blog topic, keywords, or key points..."></textarea>
+      <label>Blog Topic / Niche Notes</label>
+      <textarea id="blogTopic" placeholder="Enter your blog topic or key points..."></textarea>
       <label>Article Length</label>
       <select id="blogLength">
         <option value="800">Standard SEO Post (~800 words)</option>
         <option value="1400">Deep-Dive Guide (~1,400 words)</option>
       </select>
-      <button onclick="generateBlogPost()">Generate Clean Blogger HTML</button>
+      <button type="button" onclick="generateBlogPost()">Generate Clean Blogger HTML</button>
       <div id="blogOutputArea" style="display:none;">
         <label>SEO Title & Meta Description</label>
         <div id="blogMetaOut" class="output-box"></div>
-        <label>Blogger HTML Code (Ready to Paste in HTML View)</label>
+        <label>Blogger HTML Code</label>
         <div id="blogHtmlOut" class="output-box"></div>
-        <button class="secondary" onclick="copyText('blogHtmlOut')">📋 Copy HTML for Blogger</button>
+        <button type="button" class="secondary" onclick="copyText('blogHtmlOut')">📋 Copy HTML for Blogger</button>
       </div>
     </div>
   </div>
 
-  <!-- TAB 2: PINTEREST PIN GENERATOR -->
   <div id="tab-pin" class="tab-content">
     <div class="card">
       <h3 style="margin-top:0;">📌 AI Pinterest Pin Maker</h3>
@@ -82,18 +69,17 @@
         <option value="cleanMedical">Clean Teal & White</option>
         <option value="boldSunset">Warm Terracotta & Cream</option>
       </select>
-      <button onclick="generatePinterestPin()">Generate Pin Image + SEO Text</button>
+      <button type="button" onclick="generatePinterestPin()">Generate Pin Image + SEO Text</button>
       <div id="pinResultArea" style="display:none;">
         <canvas id="pinCanvas" width="1000" height="1500"></canvas>
-        <button onclick="downloadPin()">⬇️ Save HD Pin Image (1000×1500)</button>
+        <button type="button" onclick="downloadPin()">⬇️ Save HD Pin Image (1000×1500)</button>
         <label>Pin Title, Description & Hashtags</label>
         <div id="pinSeoOut" class="output-box"></div>
-        <button class="secondary" onclick="copyText('pinSeoOut')">📋 Copy Pin Title & Description</button>
+        <button type="button" class="secondary" onclick="copyText('pinSeoOut')">📋 Copy Pin Title & Description</button>
       </div>
     </div>
   </div>
 
-  <!-- TAB 3: YOUTUBE SHORTS & VIDEOS FOR BLOG -->
   <div id="tab-yt" class="tab-content">
     <div class="card">
       <h3 style="margin-top:0;">🎬 Blog-to-YouTube AI Video</h3>
@@ -122,20 +108,19 @@
         <option value="white">White</option>
       </select>
       <label>Paste Blogger URL or Raw Post Text</label>
-      <textarea id="ytSourceInput" placeholder="https://blogspot.com... OR paste your post text directly"></textarea>
-      <button onclick="prepareYouTubeJob()">Generate Script, SEO Tags & Cloud Payload</button>
+      <textarea id="ytSourceInput" placeholder="https://blogspot.com... OR paste your post text"></textarea>
+      <button type="button" onclick="prepareYouTubeJob()">Generate Script, SEO Tags & Payload</button>
       <div id="ytResultArea" style="display:none;">
         <label>YouTube Title, Description, Hashtags & Tags</label>
         <div id="ytSeoOut" class="output-box"></div>
-        <button class="secondary" onclick="copyText('ytSeoOut')">📋 Copy YouTube Metadata</button>
+        <button type="button" class="secondary" onclick="copyText('ytSeoOut')">📋 Copy YouTube Metadata</button>
         <label>Narration Script & Watermark Preset</label>
         <div id="ytScriptOut" class="output-box"></div>
-        <button class="secondary" onclick="copyText('ytScriptOut')">📋 Copy Script for Colab Worker</button>
+        <button type="button" class="secondary" onclick="copyText('ytScriptOut')">📋 Copy Script for Colab Worker</button>
       </div>
     </div>
   </div>
 
-  <!-- TAB 4: MULTI-CHANNEL CLIPPING -->
   <div id="tab-clip" class="tab-content">
     <div class="card">
       <h3 style="margin-top:0;">✂️ Multi-Channel Auto-Clipper</h3>
@@ -144,248 +129,42 @@
       <label>Max Clip Duration (Seconds)</label>
       <input type="number" id="clipMaxDur" value="36" />
       <label>Campaign Rules & Mention Requirements</label>
-      <textarea id="clipRules" placeholder="e.g., Mention @handle on first line, add CTA overlay, keep under 36s..."></textarea>
-      <button onclick="generateClipConfig()">Generate Campaign Clip Config & Captions</button>
+      <textarea id="clipRules" placeholder="e.g., Mention @handle on first line, keep under 36s..."></textarea>
+      <button type="button" onclick="generateClipConfig()">Generate Campaign Clip Config & Captions</button>
       <div id="clipResultArea" style="display:none;">
         <label>Ready-to-Run Clip Config & Social Captions</label>
         <div id="clipOut" class="output-box"></div>
-        <button class="secondary" onclick="copyText('clipOut')">📋 Copy Clip Config</button>
+        <button type="button" class="secondary" onclick="copyText('clipOut')">📋 Copy Clip Config</button>
       </div>
     </div>
   </div>
 
-  <!-- TAB 5: CHANNEL PROFILES & SETTINGS -->
   <div id="tab-settings" class="tab-content">
     <div class="card">
       <h3 style="margin-top:0;">⚙️ Channel Profiles & API Keys</h3>
       <label>Gemini API Key (Saved Locally on Phone)</label>
-      <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." onchange="saveGlobalSettings()" />
+      <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." oninput="saveGlobalSettings()" />
       <hr style="border-color:var(--border); margin:16px 0;" />
       <label>Add / Edit Channel Preset</label>
-      <input type="text" id="profName" placeholder="Channel Name (e.g., Medical Blog / Shorts)" />
+      <input type="text" id="profName" placeholder="Channel Name (e.g., Medical Shorts)" />
       <input type="text" id="profWatermark" placeholder="Watermark Handle (e.g., @YourHandle)" />
       <input type="text" id="profBlogUrl" placeholder="Blog or Channel URL (e.g., https://blogspot.com)" />
-      <input type="text" id="profSubfolder" placeholder="Drive Output Subfolder (e.g., MedicalShorts)" />
-      <button onclick="saveChannelProfile()">💾 Save Channel Preset</button>
+      <input type="text" id="profSubfolder" placeholder="Drive Output Subfolder (e.g., BlogVideos)" />
+      <button type="button" onclick="saveChannelProfile()">💾 Save Channel Preset</button>
       <div id="savedProfilesList"></div>
     </div>
   </div>
 
 </div>
 
-<!-- BOTTOM NAVIGATION -->
 <nav>
-  <button class="active" onclick="openTab('tab-blog', this)"><span>✍️</span>Blog</button>
-  <button onclick="openTab('tab-pin', this)"><span>📌</span>Pinterest</button>
-  <button onclick="openTab('tab-yt', this)"><span>🎬</span>YT Video</button>
-  <button onclick="openTab('tab-clip', this)"><span>✂️</span>Clipper</button>
-  <button onclick="openTab('tab-settings', this)"><span>⚙️</span>Channels</button>
+  <button type="button" class="active" onclick="openTab('tab-blog', this)"><span>✍️</span>Blog</button>
+  <button type="button" onclick="openTab('tab-pin', this)"><span>📌</span>Pinterest</button>
+  <button type="button" onclick="openTab('tab-yt', this)"><span>🎬</span>YT Video</button>
+  <button type="button" onclick="openTab('tab-clip', this)"><span>✂️</span>Clipper</button>
+  <button type="button" onclick="openTab('tab-settings', this)"><span>⚙️</span>Channels</button>
 </nav>
 
-<script>
-const defaultProfiles = [
-{ name: "Main Blog & Shorts", watermark: "@YourChannel", blogUrl: "blogspot.com", subfolder: "BlogVideos" }
-];
-function getProfiles() {
-return JSON.parse(localStorage.getItem("cs_profiles") || JSON.stringify(defaultProfiles));
-}
-function getActiveProfile() {
-const profiles = getProfiles();
-const idx = parseInt(localStorage.getItem("cs_active_idx") || "0");
-return profiles[idx] || profiles[0];
-}
-function renderProfileDropdown() {
-const profiles = getProfiles();
-const sel = document.getElementById("activeProfileSelect");
-const activeIdx = parseInt(localStorage.getItem("cs_active_idx") || "0");
-sel.innerHTML = profiles.map((p, i) => <option value="${i}" ${i===activeIdx?'selected':''}>${p.name}</option>).join("");
-document.getElementById("geminiKeyInput").value = localStorage.getItem("cs_gemini_key") || "";
-const listDiv = document.getElementById("savedProfilesList");
-listDiv.innerHTML = profiles.map((p, i) => <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);"> <div><strong>${p.name}</strong><br><small style="color:var(--muted)">${p.watermark} • ${p.subfolder}</small></div> ${i > 0 ?Delete: ''} </div>).join("");
-}
-function switchProfile() {
-localStorage.setItem("cs_active_idx", document.getElementById("activeProfileSelect").value);
-}
-function saveGlobalSettings() {
-localStorage.setItem("cs_gemini_key", document.getElementById("geminiKeyInput").value.trim());
-}
-function saveChannelProfile() {
-const name = document.getElementById("profName").value.trim();
-if (!name) return alert("Enter a channel name.");
-const profiles = getProfiles();
-profiles.push({
-name,
-watermark: document.getElementById("profWatermark").value.trim() || "@Channel",
-blogUrl: document.getElementById("profBlogUrl").value.trim() || "",
-subfolder: document.getElementById("profSubfolder").value.trim() || "AutoClips"
-});
-localStorage.setItem("cs_profiles", JSON.stringify(profiles));
-localStorage.setItem("cs_active_idx", profiles.length - 1);
-document.getElementById("profName").value = "";
-renderProfileDropdown();
-alert("Channel preset saved!");
-}
-function deleteProfile(idx) {
-const profiles = getProfiles();
-profiles.splice(idx, 1);
-localStorage.setItem("cs_profiles", JSON.stringify(profiles));
-localStorage.setItem("cs_active_idx", "0");
-renderProfileDropdown();
-}
-function openTab(tabId, btn) {
-document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
-document.querySelectorAll("nav button").forEach(el => el.classList.remove("active"));
-document.getElementById(tabId).classList.add("active");
-btn.classList.add("active");
-}
-function copyText(elId) {
-navigator.clipboard.writeText(document.getElementById(elId).innerText);
-alert("Copied to clipboard!");
-}
-async function callGemini(promptText) {
-const key = localStorage.getItem("cs_gemini_key");
-if (!key) {
-alert("Please paste your free Gemini API Key in the Channels/Settings tab first.");
-throw new Error("No API key");
-}
-const models = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3-flash-preview"];
-for (const m of models) {
-const url = https://googleapis.com{m}:generateContent?key=${key};
-const res = await fetch(url, {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-});
-if (res.ok) {
-const data = await res.json();
-return data.candidates[0].content.parts[0].text;
-}
-}
-throw new Error("Gemini API request failed. Check your key.");
-}
-async function generateBlogPost() {
-const topic = document.getElementById("blogTopic").value.trim();
-const len = document.getElementById("blogLength").value;
-if (!topic) return alert("Enter a topic first.");
-document.getElementById("blogOutputArea").style.display = "block";
-document.getElementById("blogMetaOut").innerText = "Generating SEO post...";
-document.getElementById("blogHtmlOut").innerText = "Writing HTML...";
-const prompt = Write an engaging, SEO-optimized Blogger post (~${len} words) about: ${topic}. First output: TITLE: <SEO Title> META: <150-char search description> ---HTML--- <Clean semantic HTML using <h2>, <h3>, <p>, and <ul> tags only, no <html> or <body>wrapper tags>;
-const out = await callGemini(prompt);
-const parts = out.split("---HTML---");
-document.getElementById("blogMetaOut").innerText = parts[0].trim();
-document.getElementById("blogHtmlOut").innerText = (parts[1] || out).trim();
-}
-async function generatePinterestPin() {
-const src = document.getElementById("pinSourceText").value.trim();
-if (!src) return alert("Paste your blog text or topic first.");
-const prof = getActiveProfile();
-document.getElementById("pinResultArea").style.display = "block";
-document.getElementById("pinSeoOut").innerText = "Generating Pin headline & SEO...";
-const prompt = `Based on this content, generate a viral Pinterest Pin package:
-HEADLINE: <Short punchy 5-to-8 word headline for the Pin image>
-SUBHEAD: <10-to-14 word supporting subtitle>
-TITLE: <Pinterest SEO Title under 90 chars>
-DESCRIPTION: <2-sentence keyword-rich Pinterest description with 5 hashtags>
-Content: ${src.slice(0, 3000)}`;
-const out = await callGemini(prompt);
-document.getElementById("pinSeoOut").innerText = out.trim();
-const headline = (out.match(/HEADLINE:\s*(.+)/i) || ["", "Essential Guide"])[1].trim();
-const subhead = (out.match(/SUBHEAD:\s*(.+)/i) || ["", "Read the full breakdown on our blog"])[1].trim();
-drawPinCanvas(headline.toUpperCase(), subhead, prof.blogUrl || prof.watermark);
-}
-function drawPinCanvas(headline, subhead, footerUrl) {
-const canvas = document.getElementById("pinCanvas");
-const ctx = canvas.getContext("2d");
-const theme = document.getElementById("pinTheme").value;
-const themes = {
-darkGold: { bg1: "#090d16", bg2: "#1e293b", accent: "#facc15", text: "#ffffff", sub: "#cbd5e1" },
-cleanMedical: { bg1: "#f0fdfa", bg2: "#ccfbf1", accent: "#0d9488", text: "#0f172a", sub: "#334155" },
-boldSunset: { bg1: "#fffbeb", bg2: "#fef3c7", accent: "#d97706", text: "#1c1917", sub: "#44403c" }
-};
-const t = themes[theme];
-const grad = ctx.createLinearGradient(0, 0, 1000, 1500);
-grad.addColorStop(0, t.bg1);
-grad.addColorStop(1, t.bg2);
-ctx.fillStyle = grad;
-ctx.fillRect(0, 0, 1000, 1500);
-// Accent border frame
-ctx.strokeStyle = t.accent;
-ctx.lineWidth = 14;
-ctx.strokeRect(55, 55, 890, 1390);
-// Top badge
-ctx.fillStyle = t.accent;
-ctx.fillRect(350, 150, 300, 12);
-// Wrap & draw Headline
-ctx.fillStyle = t.text;
-ctx.font = "bold 76px sans-serif";
-ctx.textAlign = "center";
-wrapCanvasText(ctx, headline, 500, 420, 800, 94);
-// Draw Subhead
-ctx.fillStyle = t.sub;
-ctx.font = "42px sans-serif";
-wrapCanvasText(ctx, subhead, 500, 960, 780, 58);
-// Bottom CTA pill
-ctx.fillStyle = t.accent;
-ctx.fillRect(200, 1260, 600, 84);
-ctx.fillStyle = theme === "darkGold" ? "#090d16" : "#ffffff";
-ctx.font = "bold 34px sans-serif";
-ctx.fillText(footerUrl || "READ FULL ARTICLE", 500, 1314);
-}
-function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
-const words = text.split(" ");
-let line = "";
-for (let n = 0; n < words.length; n++) {
-const testLine = line + words[n] + " ";
-if (ctx.measureText(testLine).width > maxWidth && n > 0) {
-ctx.fillText(line.trim(), x, y);
-line = words[n] + " ";
-y += lineHeight;
-} else {
-line = testLine;
-}
-}
-ctx.fillText(line.trim(), x, y);
-}
-function downloadPin() {
-const link = document.createElement("a");
-link.download = pinterest_pin_${Date.now()}.png;
-link.href = document.getElementById("pinCanvas").toDataURL("image/png");
-link.click();
-}
-async function prepareYouTubeJob() {
-const src = document.getElementById("ytSourceInput").value.trim();
-if (!src) return alert("Enter a blog URL or text.");
-const prof = getActiveProfile();
-const fmt = document.getElementById("ytFormat").value;
-const wordCount = fmt === "9:16" ? "135 to 150 words (under 55s)" : "420 to 480 words (~3 mins)";
-document.getElementById("ytResultArea").style.display = "block";
-document.getElementById("ytSeoOut").innerText = "Writing YouTube Title, Description & Tags...";
-document.getElementById("ytScriptOut").innerText = "Generating narration script...";
-const prompt = `Create a YouTube upload package from this content:
-1. 1. TITLE: <Curiosity-driven YouTube title under 70 chars>
-2. DESCRIPTION: <2 short paragraphs + CTA to check full post at ${prof.blogUrl}>
-3. HASHTAGS: <5 hashtags including ${fmt==='9:16'?'#Shorts':''}>
-4. TAGS: <15 comma-separated SEO tags>
----SCRIPT---
-<Plain spoken English narration script (${wordCount}). Strong 1-sentence hook. No markdown, no bullet points, no stage directions.>
-Content: ${src.slice(0, 5000)}`;
-const out = await callGemini(prompt);
-const parts = out.split("---SCRIPT---");
-document.getElementById("ytSeoOut").innerText = parts[0].trim();
-document.getElementById("ytScriptOut").innerText =
-WATERMARK: ${prof.watermark}\nSTYLE: Mode ${document.getElementById("ytStyle").value}\nFORMAT: ${fmt}\nVOICE: ${document.getElementById("ytVoice").value}\nBAR: ${document.getElementById("ytBarColor").value}\n\n${(parts[1] || "").trim()};
-}
-async function generateClipConfig() {
-const prof = getActiveProfile();
-const rules = document.getElementById("clipRules").value.trim();
-const maxDur = document.getElementById("clipMaxDur").value;
-const drivePath = document.getElementById("clipDrivePath").value.trim();
-document.getElementById("clipResultArea").style.display = "block";
-document.getElementById("clipOut").innerText = "Generating compliant campaign captions...";
-const prompt = Generate 3 compliant viral social media captions + hashtags for channel "${prof.name}" (${prof.watermark}) following these strict campaign rules: ${rules || "Keep engaging and clean"}.;
-const captions = await callGemini(prompt);
-document.getElementById("clipOut").innerText =
-CHANNEL: ${prof.name}\nWATERMARK: ${prof.watermark}\nOUTPUT SUBFOLDER: AutoClips/${prof.subfolder}\nSOURCE: ${drivePath}\nMAX DURATION: ${maxDur}s\n\n--- CAMPAIGN CAPTIONS ---\n${captions.trim()};
-}
-renderProfileDropdown();
+<script src="app.js"></script>
+</body>
+</html>
